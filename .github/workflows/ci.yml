@@ -52,7 +52,9 @@ jobs:
         run: npm run check
 
       - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+        run: |
+          sudo apt-get update
+          npx playwright install --with-deps chromium
 
       - name: End-to-end tests
         run: npm run e2e
