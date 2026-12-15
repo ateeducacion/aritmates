@@ -11,7 +11,6 @@ Instalados con `gh skill add`. La revisión que usa `gh skill update` está en `
 | Skill | Para qué | Origen | Licencia |
 | --- | --- | --- | --- |
 | `github-actions-hardening` | Revisar o escribir workflows de GitHub Actions | [github/awesome-copilot](https://github.com/github/awesome-copilot) `skills/github-actions-hardening` | MIT |
-| `security-audit` | Revisar la aplicación estática cuando se pide una auditoría | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) `skills/security-audit` | MIT |
 | `playwright-cli` | Explorar la portada y depurar los flujos de Playwright | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) `skills/playwright-cli` | Apache-2.0 |
 | `playwright-trace` | Inspeccionar una traza cuando falla un flujo | [microsoft/playwright](https://github.com/microsoft/playwright) `packages/playwright-core/src/tools/skills/playwright-trace` | Apache-2.0 |
 | `test-gap-audit` | Ver qué comportamiento no tiene una prueba que lo fije | [github/awesome-copilot](https://github.com/github/awesome-copilot) `skills/test-gap-audit` | MIT |
