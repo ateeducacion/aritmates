@@ -3,9 +3,10 @@ allowed-tools: Bash(npx playwright trace:*)
 description: Inspect Playwright trace files from the command line — list actions, view requests, console, errors, snapshots and screenshots.
 metadata:
     github-path: packages/playwright-core/src/tools/skills/playwright-trace
-    github-ref: refs/tags/v1.64.0
+    github-ref: refs/tags/v1.66.0
     github-repo: https://github.com/microsoft/playwright
-    github-tree-sha: a1d5f43906b95c995da460dac32ccf1996223388
+    github-repo-id: "221981891"
+    github-tree-sha: 37865b9d6be8bea4176b1a14d81e0a029e4aaa33
 name: playwright-trace
 ---
 # Playwright Trace CLI
@@ -23,7 +24,34 @@ Inspect `.zip` trace files produced by Playwright tests without opening a browse
 
 All commands after `open` operate on the currently opened trace — no need to pass the trace file again. Opening a new trace replaces the previous one.
 
+`actions`, `requests`, `console`, `errors`, and `summary` accept `--json` for machine-readable output, with no table headings. Existing filters also apply to JSON output. Action and request ordinals match their detail commands; console ordinals are assigned before filtering.
+
+JSON lists contain these fields:
+
+- Actions: `ordinal`, `callId`, `startTime` (milliseconds from trace start), `duration` (milliseconds, or `null` for unfinished actions), `title`, `status` (`passed` or `failed`, based on the recorded action error), `error` (message or `null`).
+- Requests: `ordinal`, `method`, `url`, `status`, `duration` (milliseconds), `failure` (transfer error or `null`). HTTP error responses can have a `null` transfer error.
+- Console: `ordinal`, `type` (console level, `stdout`, or `stderr`), `text`, `location` (string or `null`).
+- Errors: `type` (`assertion`, `stderr`, `console`, or `pageError`), `message`, `location` (string or `null`), and `stack` when recorded. `assertion` includes recorded test and action errors. Unlike the default errors view, JSON also includes browser console errors, uncaught page errors, and nonempty stderr entries.
+
 ## Commands
+
+### Summary
+
+```bash
+# Metadata and diagnostic counts for the opened trace
+npx playwright trace summary
+npx playwright trace summary --json
+```
+
+The JSON object contains:
+
+- `metadata`: `browser`, `viewport` (`{ width, height }`), `platform`, `testTitle` (each `null` when unavailable), and `duration` in milliseconds.
+- `actions`: `total`, `passed`, `failed`, and `firstFailed` (`{ ordinal, title }` or `null`).
+- `network`: `total`, `ok` (completed 2xx/3xx responses), and `errors` (HTTP errors or failed transfers). A failed transfer is never counted as successful, even if response headers were received.
+- `console.errors`: browser console error count.
+- `errors`: `total` error entries and `pageErrors` (uncaught page error count).
+
+Action counts describe recorded action errors, not the test's final result. Caught action errors can appear in passing tests; console errors and stderr do not necessarily fail a test.
 
 ### Open a trace
 
@@ -73,7 +101,7 @@ npx playwright trace requests --grep "api"
 # Filter by HTTP method
 npx playwright trace requests --method POST
 
-# Only failed requests (status >= 400)
+# Only HTTP errors or failed transfers
 npx playwright trace requests --failed
 ```
 
