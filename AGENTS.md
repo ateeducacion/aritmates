@@ -83,7 +83,6 @@ Ese comando escribe `metadata.github-repo`, `github-path`, `github-ref` y `githu
 | Skill | Para qué | Origen | Licencia |
 | --- | --- | --- | --- |
 | `github-actions-hardening` | Workflows de Actions | [`github/awesome-copilot`](https://github.com/github/awesome-copilot) `skills/github-actions-hardening` | MIT |
-| `security-audit` | Revisión de la aplicación cuando se pide una auditoría | [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) `skills/security-audit` | MIT |
 | `playwright-cli` | Explorar la portada y depurar Playwright | [`microsoft/playwright-cli`](https://github.com/microsoft/playwright-cli) `skills/playwright-cli` | Apache-2.0 |
 | `playwright-trace` | Leer una traza de un flujo que ha fallado | [`microsoft/playwright`](https://github.com/microsoft/playwright) `packages/playwright-core/src/tools/skills/playwright-trace` | Apache-2.0 |
 | `test-gap-audit` | Proponer pruebas que faltan, sin editar salvo que se pida | [`github/awesome-copilot`](https://github.com/github/awesome-copilot) `skills/test-gap-audit` | MIT |
