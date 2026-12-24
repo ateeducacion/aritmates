@@ -126,7 +126,7 @@ async function buildCss() {
     const ph = sass.compile(join(nm, 'placeholder-loading/src/scss/placeholder-loading.scss'), {
       style: 'compressed',
       quietDeps: true,
-      silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
+      silenceDeprecations: ['import', 'global-builtin', 'if-function'],
     });
     vendorParts.push('/* placeholder-loading */\n' + ph.css);
   } catch (e) {
@@ -156,9 +156,7 @@ async function buildCss() {
     silenceDeprecations: [
       'import',
       'global-builtin',
-      'color-functions',
       'if-function',
-      'slash-div',
     ],
     importers: [{
       findFileUrl(url) {

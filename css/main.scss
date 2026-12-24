@@ -1,4 +1,5 @@
-@use "~bootstrap/scss/bootstrap";
+// Precompiled: the Sass sources of Bootstrap 5 do not compile with Sass 2.
+@use "~bootstrap/dist/css/bootstrap";
 
 // @import "../css/dev";
 @use "color.scss";
